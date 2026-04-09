@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>POLAR STYLE | 店舗集客の専門会社</title>
+<meta name="description" content="MEO対策・SNS運用・システム開発の3つで、集客の仕組みをまるごとお任せください。あなたのお店を、一緒に育てます。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green: #1D9E75;
+  --green-light: #E1F5EE;
+  --green-dark: #0F6E56;
+  --text: #1a1a1a;
+  --text-muted: #6b7280;
+  --text-light: #9ca3af;
+  --border: rgba(0,0,0,0.08);
+  --bg: #ffffff;
+  --bg-soft: #f9fafb;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  font-weight: 300;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 3rem;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.25rem;
+  letter-spacing: 0.08em;
+  color: var(--text);
+}
+
+.logo span { color: var(--green); }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  list-style: none;
+}
+
+.nav-links a {
+  text-decoration: none;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(--text); }
+
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.4rem;
+  background: #06C755;
+  color: white;
+  text-decoration: none;
+  font-size: 0.8rem;
+  border-radius: 2rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  transition: opacity 0.2s;
+}
+
+.nav-cta:hover { opacity: 0.88; }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8rem 2rem 6rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(circle, rgba(29,158,117,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-eyebrow {
+  display: inline-block;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  color: var(--green);
+  border: 1px solid rgba(29,158,117,0.3);
+  padding: 0.4rem 1.2rem;
+  border-radius: 2rem;
+  margin-bottom: 2.5rem;
+  animation: fadeUp 0.8s ease both;
+}
+
+.hero h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin-bottom: 1.5rem;
+  animation: fadeUp 0.8s 0.1s ease both;
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: var(--green);
+}
+
+.hero-sub {
+  font-size: clamp(0.9rem, 1.5vw, 1.05rem);
+  color: var(--text-muted);
+  max-width: 480px;
+  margin: 0 auto 3rem;
+  line-height: 1.9;
+  animation: fadeUp 0.8s 0.2s ease both;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  animation: fadeUp 0.8s 0.3s ease both;
+}
+
+.btn-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.9rem 2rem;
+  background: #06C755;
+  color: white;
+  text-decoration: none;
+  font-size: 0.9rem;
+  border-radius: 2rem;
+  font-weight: 400;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.btn-line:hover { transform: translateY(-1px); opacity: 0.9; }
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.9rem 2rem;
+  background: transparent;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.9rem;
+  border-radius: 2rem;
+  border: 1px solid var(--border);
+  transition: background 0.2s;
+}
+
+.btn-ghost:hover { background: var(--bg-soft); }
+
+.hero-scroll {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  color: var(--text-light);
+  animation: fadeUp 1s 0.6s ease both;
+}
+
+.scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--text-light), transparent);
+  animation: scrollLine 1.5s ease-in-out infinite;
+}
+
+/* SERVICES */
+.section {
+  padding: 7rem 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.section-header {
+  margin-bottom: 4rem;
+}
+
+.section-eyebrow {
+  font-size: 0.65rem;
+  letter-spacing: 0.16em;
+  color: var(--green);
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+
+.section-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.service-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+  padding: 2.5rem 2rem;
+  position: relative;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.service-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 48px rgba(0,0,0,0.06);
+}
+
+.service-card.featured {
+  border-color: rgba(29,158,117,0.3);
+  background: linear-gradient(135deg, #fff 0%, rgba(29,158,117,0.03) 100%);
+}
+
+.service-num {
+  font-family: 'DM Serif Display', serif;
+  font-size: 3.5rem;
+  color: rgba(0,0,0,0.06);
+  line-height: 1;
+  margin-bottom: 1rem;
+}
+
+.service-card.featured .service-num { color: rgba(29,158,117,0.12); }
+
+.service-tag {
+  display: inline-block;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  padding: 0.3rem 0.9rem;
+  border-radius: 2rem;
+  margin-bottom: 1.25rem;
+  font-weight: 400;
+}
+
+.tag-meo { background: var(--green-light); color: var(--green-dark); }
+.tag-sns { background: #E6F1FB; color: #185FA5; }
+.tag-sys { background: #EEEDFE; color: #3C3489; }
+
+.service-card h3 {
+  font-size: 1.2rem;
+  font-weight: 500;
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.01em;
+}
+
+.service-card p {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+  margin-bottom: 1.75rem;
+}
+
+.service-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-bottom: 2rem;
+}
+
+.service-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-size: 0.825rem;
+  color: var(--text-muted);
+}
+
+.check-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--green);
+  flex-shrink: 0;
+}
+
+.check-dot-sns { background: #378ADD; }
+.check-dot-sys { background: #7F77DD; }
+
+.service-price {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--text-light);
+}
+
+.service-price strong {
+  font-size: 1.4rem;
+  color: var(--text);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+/* FLOW */
+.flow-section {
+  background: var(--bg-soft);
+  padding: 7rem 2rem;
+}
+
+.flow-inner {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.flow-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: 3rem;
+}
+
+.flow-step {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 2rem;
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--border);
+  align-items: start;
+}
+
+.flow-step:last-child { border-bottom: none; }
+
+.step-num {
+  font-family: 'DM Serif Display', serif;
+  font-size: 2.5rem;
+  color: rgba(29,158,117,0.2);
+  line-height: 1;
+  padding-top: 0.25rem;
+}
+
+.step-content h4 {
+  font-size: 1rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.01em;
+}
+
+.step-content p {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+
+/* CTA */
+.cta-section {
+  padding: 8rem 2rem;
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.cta-section h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.2;
+  margin-bottom: 1.25rem;
+  letter-spacing: -0.01em;
+}
+
+.cta-section p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 2;
+  margin-bottom: 2.5rem;
+}
+
+/* FOOTER */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 3rem 3rem 2rem;
+}
+
+.footer-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 3rem;
+  margin-bottom: 3rem;
+  flex-wrap: wrap;
+}
+
+.footer-logo {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.5rem;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.75rem;
+}
+
+.footer-logo span { color: var(--green); }
+
+.footer-desc {
+  font-size: 0.8rem;
+  color: var(--text-light);
+  line-height: 1.8;
+  max-width: 240px;
+}
+
+.footer-info h4 {
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  color: var(--text-light);
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.footer-info p {
+  font-size: 0.825rem;
+  color: var(--text-muted);
+  line-height: 2;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.75rem;
+  color: var(--text-light);
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scrollLine {
+  0%, 100% { opacity: 0.3; transform: scaleY(1); }
+  50% { opacity: 1; transform: scaleY(0.6); }
+}
+
+.fade-up {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { display: none; }
+  .section { padding: 5rem 1.5rem; }
+  .flow-section { padding: 5rem 1.5rem; }
+  .flow-step { grid-template-columns: 50px 1fr; gap: 1rem; }
+  .step-num { font-size: 1.8rem; }
+  footer { padding: 3rem 1.5rem 2rem; }
+  .footer-top { flex-direction: column; gap: 2rem; }
+  .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">POLAR <span>STYLE</span></div>
+  <ul class="nav-links">
+    <li><a href="#services">サービス</a></li>
+    <li><a href="#flow">導入の流れ</a></li>
+    <li><a href="#company">会社情報</a></li>
+  </ul>
+  <a href="https://lin.ee/trFNAB7" class="nav-cta" target="_blank">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.03 2 11c0 3.13 1.68 5.88 4.24 7.65L5.5 22l3.5-1.5c1 .33 2.06.5 3 .5 5.52 0 10-4.03 10-9.1C22 6.03 17.52 2 12 2z"/></svg>
+    LINEで相談
+  </a>
+</nav>
+
+<section class="hero">
+  <div class="hero-eyebrow">名古屋発・店舗集客の専門会社</div>
+  <h1>あなたのお店を、<br><em>一緒に育てます。</em></h1>
+  <p class="hero-sub">MEO対策・SNS運用・システム開発の3つで、<br>集客の仕組みをまるごとお任せください。</p>
+  <div class="hero-cta">
+    <a href="https://lin.ee/trFNAB7" class="btn-line" target="_blank">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.03 2 11c0 3.13 1.68 5.88 4.24 7.65L5.5 22l3.5-1.5c1 .33 2.06.5 3 .5 5.52 0 10-4.03 10-9.1C22 6.03 17.52 2 12 2z"/></svg>
+      LINEで無料相談する
+    </a>
+    <a href="#services" class="btn-ghost">サービスを見る →</a>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>SCROLL</span>
+  </div>
+</section>
+
+<div id="services" style="background: var(--bg-soft); padding: 7rem 2rem;">
+  <div style="max-width:1100px; margin:0 auto;">
+    <div class="section-header fade-up">
+      <div class="section-eyebrow">services</div>
+      <div class="section-title">3つのサービス</div>
+    </div>
+    <div class="services-grid">
+      <div class="service-card featured fade-up">
+        <div class="service-num">01</div>
+        <span class="service-tag tag-meo">MEO対策</span>
+        <h3>Googleマップで<br>上位表示を実現</h3>
+        <p>近くのお客様に自動で見つけてもらう仕組みを作ります。AI口コミ返信・毎朝のLINE通知・競合分析まで全て自動化。</p>
+        <ul class="service-list">
+          <li><span class="check-dot"></span>AI口コミ返信で作業ゼロに</li>
+          <li><span class="check-dot"></span>毎朝LINEで順位レポート</li>
+          <li><span class="check-dot"></span>競合との順位比較・分析</li>
+          <li><span class="check-dot"></span>月次PDFレポート自動生成</li>
+        </ul>
+        <div class="service-price">月額 <strong>¥5,980</strong> 〜（14日間無料）</div>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-num">02</div>
+        <span class="service-tag tag-sns">SNS運用</span>
+        <h3>TikTok・Instagramで<br>集客を加速する</h3>
+        <p>短尺動画を中心に、フォロワー獲得から集客まで一貫して運用します。お店の魅力を動画で届けます。</p>
+        <ul class="service-list">
+          <li><span class="check-dot check-dot-sns"></span>リール・ショート動画制作</li>
+          <li><span class="check-dot check-dot-sns"></span>投稿スケジュール管理</li>
+          <li><span class="check-dot check-dot-sns"></span>分析・改善レポート</li>
+          <li><span class="check-dot check-dot-sns"></span>コンテンツ企画・撮影ディレクション</li>
+        </ul>
+        <div class="service-price">料金：<strong style="font-size:1rem">要相談</strong></div>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-num">03</div>
+        <span class="service-tag tag-sys">システム開発</span>
+        <h3>業種に合わせた<br>オーダーメイドシステム</h3>
+        <p>会員管理・予約・ポイント・LINE連携など、あなたのお店だけのWebシステムをフルスクラッチで開発します。</p>
+        <ul class="service-list">
+          <li><span class="check-dot check-dot-sys"></span>LINE LIFF・会員アプリ</li>
+          <li><span class="check-dot check-dot-sys"></span>予約・ポイント管理システム</li>
+          <li><span class="check-dot check-dot-sys"></span>Stripe決済・自動化</li>
+          <li><span class="check-dot check-dot-sys"></span>NFC・QRコード連携</li>
+        </ul>
+        <div class="service-price">料金：<strong style="font-size:1rem">要相談</strong></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="flow-section" id="flow">
+  <div class="flow-inner">
+    <div class="section-header fade-up">
+      <div class="section-eyebrow">how it works</div>
+      <div class="section-title">導入の流れ</div>
+    </div>
+    <div class="flow-steps">
+      <div class="flow-step fade-up">
+        <div class="step-num">01</div>
+        <div class="step-content">
+          <h4>LINEで無料相談（15分）</h4>
+          <p>現状のお悩みをヒアリングします。「Googleマップの順位を上げたい」「SNSを始めたい」など、どんな相談でも構いません。費用は一切かかりません。</p>
+        </div>
+      </div>
+      <div class="flow-step fade-up">
+        <div class="step-num">02</div>
+        <div class="step-content">
+          <h4>14日間 無料トライアル</h4>
+          <p>店舗情報を登録するだけで全機能を体験できます。クレジットカード不要。</p>
+        </div>
+      </div>
+      <div class="flow-step fade-up">
+        <div class="step-num">03</div>
+        <div class="step-content">
+          <h4>毎朝LINEで順位が届く</h4>
+          <p>何もしなくても毎朝Googleマップの順位が届きます。競合との差も一目でわかります。</p>
+        </div>
+      </div>
+      <div class="flow-step fade-up">
+        <div class="step-num">04</div>
+        <div class="step-content">
+          <h4>効果を感じたらそのまま継続</h4>
+          <p>縛りは一切なし。効果を感じなければいつでも解約できます。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="padding: 8rem 2rem; text-align:center;">
+  <div class="cta-section fade-up">
+    <h2>まずは気軽に、<br>LINEで相談を。</h2>
+    <p>「Googleマップの順位を上げたい」<br>「SNSを始めたいけど何から手をつければいい？」<br>「こんなシステムを作りたい」<br>どんな些細なことでも構いません。</p>
+    <a href="https://lin.ee/trFNAB7" class="btn-line" target="_blank" style="font-size:1rem; padding:1rem 2.5rem;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.03 2 11c0 3.13 1.68 5.88 4.24 7.65L5.5 22l3.5-1.5c1 .33 2.06.5 3 .5 5.52 0 10-4.03 10-9.1C22 6.03 17.52 2 12 2z"/></svg>
+      LINEで無料相談する
+    </a>
+  </div>
+</div>
+
+<footer id="company">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">POLAR <span>STYLE</span></div>
+        <p class="footer-desc">MEO対策・SNS運用・システム開発の3つで、店舗の集客をトータルサポートします。</p>
+      </div>
+      <div class="footer-info">
+        <h4>company</h4>
+        <p>
+          会社名：POLAR STYLE<br>
+          代表者：久野 大輔<br>
+          所在地：愛知県名古屋市中区栄4丁目16-10<br>
+          事業内容：MEO対策・SNS運用・システム開発
+        </p>
+      </div>
+      <div class="footer-info">
+        <h4>service</h4>
+        <p>
+          MEO対策（PolarRank）<br>
+          SNS運用代行<br>
+          オーダーメイドシステム開発
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 POLAR STYLE. All rights reserved.</span>
+      <span>名古屋・全国対応</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
